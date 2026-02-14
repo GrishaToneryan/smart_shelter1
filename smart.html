@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Shelter - ჭკვიანი თავშესაფარი</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Georgian', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #b5a8d6 0%, #d4cde8 100%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #7c6fb7 0%, #9b8ac4 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .header-logo {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 15px;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-shadow: 0 3px 15px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Sections */
+        section {
+            background: white;
+            margin: 50px auto;
+            padding: 70px 60px;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #7c6fb7, #9b8ac4);
+        }
+
+        section h2 {
+            color: #7c6fb7;
+            font-size: 2.5rem;
+            margin-bottom: 45px;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #7c6fb7, #9b8ac4);
+            border-radius: 2px;
+        }
+
+        /* Problem & Solution Grid */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .two-column p {
+            font-size: 1.2rem;
+            line-height: 2.1;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+
+        .two-column img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            margin: 30px auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .two-column img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Steps - MADE SHORTER */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 25px 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #7c6fb7, #9b8ac4);
+            border-radius: 15px 15px 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(124,111,183,0.25);
+            border-color: #7c6fb720;
+        }
+
+        .step:hover::before {
+            opacity: 1;
+        }
+
+        .step-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step h3 {
+            color: #7c6fb7;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            line-height: 1.3;
+        }
+
+        .step p {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #666;
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .step .tech-badge {
+            margin-top: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Architecture */
+        .diagram-image {
+            width: 100%;
+            max-width: 950px;
+            height: auto;
+            display: block;
+            margin: 40px auto;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        /* Schema Container */
+        .schema-container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid rgba(124,111,183,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .schema-container:hover {
+            box-shadow: 0 12px 35px rgba(124,111,183,0.18);
+            transform: translateY(-5px);
+        }
+
+        .schema-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .schema-container img:hover {
+            transform: scale(1.02);
+        }
+
+        .schema-container p {
+            margin-top: 20px;
+            color: #666;
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Components */
+        .component {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 45px;
+            padding: 35px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .component:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 35px rgba(124,111,183,0.2);
+        }
+
+        .component:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .component:nth-child(even):hover {
+            transform: translateX(-10px);
+        }
+
+        .component img {
+            min-width: 170px;
+            width: 170px;
+            height: 170px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .component-content h3 {
+            color: #7c6fb7;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .component-content p {
+            margin-bottom: 12px;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        .component-content strong {
+            color: #333;
+            font-weight: 600;
+        }
+
+        /* Logic Section */
+        .logic-section {
+            background: linear-gradient(135deg, #f0edf7 0%, #ffffff 100%);
+        }
+
+        .logic-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 45px;
+        }
+
+        .logic-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid #7c6fb7;
+        }
+
+        .logic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(124,111,183,0.2);
+        }
+
+        .logic-card .icon {
+            font-size: 3rem;
+            margin-bottom: 18px;
+        }
+
+        .logic-card h3 {
+            color: #7c6fb7;
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .logic-card p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Energy Box */
+        .energy-box {
+            background: linear-gradient(135deg, #7c6fb7 0%, #9b8ac4 100%);
+            padding: 45px;
+            border-radius: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            box-shadow: 0 15px 50px rgba(124,111,183,0.35);
+        }
+
+        .energy-icon {
+            font-size: 4.5rem;
+        }
+
+        .energy-content {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .energy-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .energy-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .energy-cost {
+            background: rgba(255,255,255,0.2);
+            padding: 30px 45px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .energy-cost .label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .energy-cost .value {
+            font-size: 2.2rem;
+            font-weight: 600;
+        }
+
+        /* Camera Section */
+        .camera-container {
+            max-width: 850px;
+            margin: 30px auto;
+            background: #f8f9ff;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+        }
+
+        .camera-container img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .camera-container p {
+            margin-top: 20px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            font-size: 1.05rem;
+        }
+
+        /* Timeline */
+        .timeline-horizontal {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            padding: 60px 20px;
+            gap: 25px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 75px;
+            left: 12%;
+            right: 12%;
+            height: 3px;
+            background: linear-gradient(90deg, #7c6fb7, #9b8ac4);
+            border-radius: 2px;
+        }
+
+        .timeline-step {
+            flex: 1;
+            position: relative;
+            text-align: center;
+        }
+
+        .timeline-dot {
+            width: 45px;
+            height: 45px;
+            background: #7c6fb7;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 20px rgba(124,111,183,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-step:hover .timeline-dot {
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(124,111,183,0.6);
+        }
+
+        .timeline-step:last-child .timeline-dot {
+            background: #9b8ac4;
+            width: 52px;
+            height: 52px;
+            font-size: 1.5rem;
+        }
+
+        .timeline-month {
+            color: #7c6fb7;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .timeline-content {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Budget Table - MADE COMPACT */
+        .budget-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+            margin-top: 30px;
+            font-size: 0.85rem;
+        }
+
+        .budget-table thead tr {
+            background: linear-gradient(135deg, #7c6fb7 0%, #9b8ac4 100%);
+            color: white;
+        }
+
+        .budget-table thead th {
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.75rem;
+        }
+
+        .budget-table thead th:first-child {
+            border-radius: 10px 0 0 10px;
+        }
+
+        .budget-table thead th:last-child {
+            border-radius: 0 10px 10px 0;
+        }
+
+        .budget-table tbody tr {
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            transition: all 0.3s ease;
+        }
+
+        .budget-table tbody tr:hover {
+            transform: scale(1.005);
+            box-shadow: 0 5px 15px rgba(124,111,183,0.12);
+        }
+
+        .budget-table tbody td {
+            padding: 10px 15px;
+            font-size: 0.82rem;
+            color: #555;
+            line-height: 1.4;
+        }
+
+        .budget-table tbody tr td:first-child {
+            border-radius: 10px 0 0 10px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .budget-table tbody tr td:last-child {
+            border-radius: 0 10px 10px 0;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .budget-table .total-row {
+            background: linear-gradient(135deg, #7c6fb7 0%, #9b8ac4 100%) !important;
+        }
+
+        .budget-table .total-row td {
+            color: white !important;
+            font-size: 1.1rem;
+            padding: 16px 15px;
+            font-weight: 700;
+        }
+
+        .budget-note {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff5e0 0%, #ffffff 100%);
+            border-left: 4px solid #ff9f43;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #666;
+        }
+
+        /* Team */
+        .team {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 45px;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 35px 30px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+            border-radius: 20px;
+            min-width: 250px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid #7c6fb7;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(124,111,183,0.2);
+        }
+
+        .team-member-avatar {
+            width: 85px;
+            height: 85px;
+            background: linear-gradient(135deg, #7c6fb7, #9b8ac4);
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(124,111,183,0.3);
+        }
+
+        .team-member h3 {
+            color: #7c6fb7;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .team-member a {
+            color: #9b8ac4;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .team-member a:hover {
+            color: #7c6fb7;
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #3a3443 0%, #2a2631 100%);
+            color: white;
+            text-align: center;
+            padding: 45px 30px;
+            margin-top: 70px;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #7c6fb7, #9b8ac4);
+        }
+
+        footer p {
+            opacity: 0.92;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            section { padding: 40px 25px; margin: 30px 15px; }
+            section h2 { font-size: 2rem; }
+            .two-column { grid-template-columns: 1fr; gap: 25px; }
+            .two-column p { font-size: 1.1rem; line-height: 1.9; }
+            .component { flex-direction: column !important; }
+            .steps { grid-template-columns: 1fr; }
+            .schema-container { max-width: 100%; padding: 20px; }
+            .timeline-horizontal { flex-direction: column; padding: 40px 15px; }
+            .timeline-line { display: none; }
+            .budget-table { font-size: 0.75rem; }
+            .budget-table thead th { padding: 10px 8px; font-size: 0.7rem; }
+            .budget-table tbody td { padding: 8px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-logo">
+                <img class="logo" src="ლოგო 1.png" alt="Ilia State University">
+            </div>
+            <h1>Smart Shelter</h1>
+            <p style="margin-top: 20px;">ჭკვიანი თავშესაფარი უპატრონო ცხოველებისთვის</p>
+        </div>
+    </header>
+
+    <!-- Problem -->
+    <section class="container" style="margin-top: 50px; margin-bottom: 30px;">
+        <h2>პრობლემა</h2>
+        <div class="two-column">
+            <div>
+                <p>ურბანულ გარემოში უპატრონო ცხოველების გადარჩენის მთავარი გამოწვევა ზამთრის პერიოდში სითბური რეჟიმის შენარჩუნებაა. არსებული პასიური თავშესაფრები ვერ უზრუნველყოფენ ენერგიის გენერირებას; ისინი მხოლოდ არსებულ სითბოს აკავებენ, რაც მკაცრი ყინვის დროს ჰიპოთერმიისგან დასაცავად ფიზიკურად არასაკმარისია.</p>
+            </div>
+            <div>
+                <img src="ძაღლი 1.png" alt="თავშესაფარი ზამთარში">
+            </div>
+        </div>
+    </section>
+
+    <!-- Decorative Divider -->
+    <div style="text-align: center; margin: 40px auto; max-width: 1200px; padding: 0 20px;">
+        <div style="height: 3px; background: linear-gradient(90deg, transparent, #7c6fb7, #9b8ac4, transparent); border-radius: 2px; margin: 20px auto;"></div>
+        <div style="font-size: 2.5rem; margin: 20px 0;">↓</div>
+        <div style="height: 3px; background: linear-gradient(90deg, transparent, #7c6fb7, #9b8ac4, transparent); border-radius: 2px; margin: 20px auto;"></div>
+    </div>
+
+    <!-- Solution -->
+    <section class="container" style="margin-top: 30px; background: linear-gradient(135deg, #f0edf7 0%, #ffffff 100%);">
+        <h2>გამოსავალი</h2>
+        <div class="two-column">
+            <div>
+                <p>ჩვენი გამოსავალია „ჭკვიანი თავშესაფარი", რომელიც STM32 მიკროკონტროლერისა და ToF სენსორის მეშვეობით ავტომატურად აფიქსირებს ცხოველის ყოფნას და მხოლოდ ამ შემთხვევაში ააქტიურებს გათბობის სისტემას.</p>
+            </div>
+            <div>
+                <img src="მეორე ძაღლი.jpg" alt="Smart Shelter">
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="container" style="background: linear-gradient(135deg, #f8f4ff 0%, #ffffff 100%);">
+        <h2>როგორ მუშაობს</h2>
+        <p style="text-align: center; margin-bottom: 45px; font-size: 1.25rem; color: #666; max-width: 700px; margin-left: auto; margin-right: auto;">ხუთი ეტაპიანი ავტომატური სისტემა ცხოველების უსაფრთხოებისთვის</p>
+        
+        <div class="steps">
+            <div class="step" style="background: linear-gradient(135deg, #e8e0ff 0%, #ffffff 100%); border-top: 5px solid #7c6fb7;">
+                <div class="step-icon">📏</div>
+                <h3>1. მანძილის ლაზერული სენსორი</h3>
+                <p>ToF (Time-of-Flight) სენსორი სისტემის მთავარი დეტექტორია, რომელიც მანძილს სინათლის სიჩქარის გამოყენებით ზომავს.</p>
+                <div class="tech-badge" style="background: rgba(124,111,183,0.1); color: #7c6fb7;">
+                    <strong>2 მ დიაპაზონი</strong>
+                </div>
+            </div>
+            
+            <div class="step" style="background: linear-gradient(135deg, #e0f2ff 0%, #ffffff 100%); border-top: 5px solid #5b9bd5;">
+                <div class="step-icon">🖥️</div>
+                <h3>2. სისტემის ცენტრალური ტვინი</h3>
+                <p>სისტემის ცენტრალური „ტვინი" არის STM32L476RG მიკროკონტროლერი, რომელიც რეალურ დროში აანალიზებს სენსორებიდან მიღებულ მონაცემებს და სხვადასხვა საკომუნიკაციო ინტერფეისის (I2C, UART, GPIO) მეშვეობით სრულიად ავტონომიურად მართავს თავშესაფრის გათბობასა და ინტერნეტთან კავშირს.</p>
+                <div class="tech-badge" style="background: rgba(91,155,213,0.1); color: #5b9bd5;">
+                    <strong>ARM Cortex-M4</strong>
+                </div>
+            </div>
+            
+            <div class="step" style="background: linear-gradient(135deg, #ffe0e0 0%, #ffffff 100%); border-top: 5px solid #e85d75;">
+                <div class="step-icon">🌡️</div>
+                <h3>3. ტემპერატურის კონტროლი</h3>
+                <p>DHT22 სენსორი უზრუნველყოფს გარემო ტემპერატურის ზუსტ მონიტორინგს, რაც ToF სენსორთან კომბინაციაში ქმნის გათბობის სისტემის გააქტიურების ლოგიკურ საფუძველს</p>
+                <div class="tech-badge" style="background: rgba(232,93,117,0.1); color: #e85d75;">
+                    <strong>±0.5°C სიზუსტე</strong>
+                </div>
+            </div>
+            
+            <div class="step" style="background: linear-gradient(135deg, #fff5e0 0%, #ffffff 100%); border-top: 5px solid #ff9f43;">
+                <div class="step-icon">📡</div>
+                <h3>4. GSM/GPRS კომუნიკაცია</h3>
+                <p>SIM800C მოდული წარმოადგენს სისტემის საკომუნიკაციო ხიდს, რომელიც GPRS ქსელის მეშვეობით უზრუნველყოფს სენსორული მონაცემების უწყვეტ გადაცემას ღრუბლოვან სერვერზე, რაც შესაძლებელს ხდის თავშესაფრის დისტანციურ მონიტორინგს ნებისმიერი ადგილიდან</p>
+                <div class="tech-badge" style="background: rgba(255,159,67,0.1); color: #ff9f43;">
+                    <strong>Quad-band</strong>
+                </div>
+            </div>
+            
+            <div class="step" style="background: linear-gradient(135deg, #e0ffe0 0%, #ffffff 100%); border-top: 5px solid #52c41a;">
+                <div class="step-icon">📹</div>
+                <h3>5. ვიდეო მონიტორინგი</h3>
+                <p>2K რეზოლუციის მქონე Tapo C310 კამერა უზრუნველყოფს თავშესაფრის 24 საათიან ვიდეო მონიტორინგს. RTSP პროტოკოლის გამოყენებით, ლაივ-გამოსახულება პირდაპირ ინტეგრირებულია ვებ-გვერდზე.</p>
+                <div class="tech-badge" style="background: rgba(82,196,26,0.1); color: #52c41a;">
+                    <strong>3MP Ultra-HD</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 50px; text-align: center; padding: 30px; background: linear-gradient(135deg, #7c6fb7 0%, #9b8ac4 100%); border-radius: 20px; color: white; box-shadow: 0 10px 40px rgba(124,111,183,0.3);">
+            <div style="font-size: 2rem; margin-bottom: 15px;">⚡ ავტომატური პროცესი</div>
+            <p style="font-size: 1.15rem; opacity: 0.95; max-width: 650px; margin: 0 auto;">
+                სისტემა მუშაობს სრულიად ავტონომურად, უზრუნველყოფს ოპტიმალურ ენერგოეფექტურობას და ცხოველის მაქსიმალურ კომფორტს.
+            </p>
+        </div>
+    </section>
+
+    <!-- Components -->
+    <section class="container">
+        <h2>კომპონენტები</h2>
+        
+        <div class="component">
+            <img src="მანძილის სენსორი.png" alt="VL53L0X Sensor">
+            <div class="component-content">
+                <h3>VL53L0X Time-of-Flight სენსორი</h3>
+                <p><strong>ტექნოლოგია:</strong> ინფრაწითელი ლაზერი ზომავს დროს, რომელიც სჭირდება სინათლეს ობიექტამდე მისვლასა და უკან დაბრუნებისთვის.</p>
+                <p><strong>სიზუსტე:</strong> მილიმეტრული დონე, არ რეაგირებს ცრუ სიგნალებზე</p>
+                <p><strong>კავშირი:</strong> I2C პროტოკოლი, 3.3V კვება</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="მიკროკონტროლერი.png" alt="STM32 Board">
+            <div class="component-content">
+                <h3>STM32L476RG მიკროკონტროლერი</h3>
+                <p><strong>პროცესორი:</strong> ARM Cortex-M4F (80 MHz) FPU-ით</p>
+                <p><strong>ენერგოეფექტურობა:</strong> L4 სერია - დაბალი მოხმარება sleep რეჟიმში</p>
+                <p><strong>ლოგიკა:</strong> 3.3V სიგნალი მართავს SSR რელეს</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="რელე.png" alt="SSR Relay">
+            <div class="component-content">
+                <h3>DC-DC Solid State Relay (SSR)</h3>
+                <p><strong>მართვა:</strong> 3.3V ლოგიკური სიგნალი STM32-დან</p>
+                <p><strong>გადართვა:</strong> ოპტიკური იზოლატორი ხურავს 12V სიმძლავრის ტერმინალებს</p>
+                <p><strong>უსაფრთხოება:</strong> გალვანური იზოლაცია</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="გათბობაა.png" alt="12V Heating Film">
+            <div class="component-content">
+                <h3>12V 88W გათბობის ფირი</h3>
+                <p><strong>სიმძლავრე:</strong> 88W (7.33A @ 12V)</p>
+                <p><strong>ფართობი:</strong> 0.8 მ² (თავშესაფრის იატაკი)</p>
+                <p><strong>უსაფრთხოება:</strong> 12V დაბალი ძაბვა გამორიცხავს ელექტროშოკის რისკს</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="ტემპერსტურა.png" alt="DHT22 Sensor">
+            <div class="component-content">
+                <h3>DHT22 ტემპერატურის სენსორი</h3>
+                <p><strong>დიაპაზონი:</strong> -40°C - +80°C</p>
+                <p><strong>თერმოსტატი:</strong> გათბობა ჩაირთვება < 18°C-ზე, გაითიშება > 25°C-ზე</p>
+                <p><strong>მიზანი:</strong> გადახურების თავიდან აცილება</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="sim800.png" alt="SIM800C GSM Module">
+            <div class="component-content">
+                <h3>SIM800C GSM მოდული</h3>
+                <p><strong>ფუნქცია:</strong> უზრუნველყოფს GPRS ქსელის მეშვეობით სენსორული მონაცემების გადაცემას ღრუბლოვან სერვერზე</p>
+                <p><strong>ინტერფეისი:</strong> დაკავშირებულია STM32-თან UART პროტოკოლით</p>
+                <p><strong>კვება:</strong> 3.4V-5V, მოიხმარს საშუალოდ 0.5A ნორმალურ რეჟიმში</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="ადაპტერი.png" alt="12V Adapter">
+            <div class="component-content">
+                <h3>12V 8A DC ადაპტერი</h3>
+                <p><strong>ფუნქცია:</strong> 220V AC → 12V DC გარდაქმნა</p>
+                <p><strong>სიმძლავრე:</strong> 8A რეიტინგი (გათბობა მოითხოვს 7.33A)</p>
+                <p><strong>უსაფრთხოება:</strong> დაბალი ძაბვა გარე პირობებისთვის</p>
+            </div>
+        </div>
+
+        <div class="component">
+            <img src="კამერას სურათი.png" alt="Tapo Camera">
+            <div class="component-content">
+                <h3>Tapo C310 IP კამერა</h3>
+                <p><strong>კავშირი:</strong> Wi-Fi Router → RTSP Streaming</p>
+                <p><strong>ფუნქცია:</strong> უწყვეტი ვიდეო ნაკადი და ვიზუალური დადასტურება</p>
+                <p><strong>კვება:</strong> 220V AC (დამოუკიდებელი კონტროლის სისტემისგან)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logic Section -->
+    <section class="container logic-section">
+        <h2>სისტემის ინტელექტი</h2>
+        
+        <div class="logic-cards">
+            <div class="logic-card">
+                <div class="icon">🔍</div>
+                <h3>1. იდენტიფიკაცია</h3>
+                <p>ჭერში დამონტაჟებული ToF სენესორი ზომავს მანძილს უახლოეს ობიექტამდე. თუ მანძილი შემცირდა და 70 სმ-ზე ნაკლებია, სისტემა ხვდება, რომ ცხოველი თავშესაფარშია</p>
+            </div>
+            
+            <div class="logic-card">
+                <div class="icon">🌡️</div>
+                <h3>2. თერმოსტატი</h3>
+                <p>სისტემა მუდმივად აკონტროლებს შიდა ტემპერატურას. ოპტიმალური გარემოს შესანარჩუნებლად დაპროგრამებულია 18°C-დან 25°C-მდე შუალედი</p>
+            </div>
+            
+            <div class="logic-card">
+                <div class="icon">🔥</div>
+                <h3>3. გააქტიურება</h3>
+                <p>ენერგიის მაქსიმალური დაზოგვისთვის, გათბობა ირთვება მხოლოდ მაშინ, როცა ორივე პირობა სრულდება: ცხოველი იმყოფება სახლში და შიგნით ტემპერატურა ნორმაზე დაბალია</p>
+            </div>
+        </div>
+
+        <div class="energy-box">
+            <div class="energy-icon">⚡</div>
+            <div class="energy-content">
+                <h4>ენერგოეფექტურობის ფორმულა</h4>
+                <p>ტრადიციული სისტემებისგან განსხვავებით, ჩვენი ტექნოლოგია ზოგავს რესურსის <strong>60%-ზე მეტს</strong>, რადგან მუშაობს მხოლოდ "მოთხოვნისას".</p>
+            </div>
+            <div class="energy-cost">
+                <div class="label">თვიური ხარჯი</div>
+                <div class="value">~ 14.36 ₾</div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- System Architecture -->
+    <section class="container" style="background: linear-gradient(135deg, #f8f4ff 0%, #ffffff 100%);">
+        <h2>სისტემის არქიტექტურა</h2>
+        <div class="schema-container" style="background: white;">
+            <img src="BLOCK SCHEME.png" alt="სისტემის არქიტექტურა">
+            <p>სრული არქიტექტურული სქემა, რომელიც აჩვენებს ყველა კომპონენტის ურთიერთკავშირს</p>
+        </div>
+    </section>
+
+    <!-- Camera Section -->
+    <section class="container">
+        <h2>MediaMTX ფუნქციური სქემა</h2>
+        <div class="camera-container">
+            <img src="MEDIA MTX სქემა.png" alt="MediaMTX Architecture">
+            <p>ნაკადის გადაცემის სქემა: Tapo C310 → RTSP → MediaMTX → WebRTC</p>
+        </div>
+    </section>
+
+    <!-- Work Schedule -->
+    <section class="container">
+        <h2>სამუშაო განრიგი</h2>
+        <div style="text-align: center; margin-top: 35px; margin-bottom: 50px;">
+            <img src="განტის დიაგრამ.png" alt="Gantt Diagram" style="width: 100%; max-width: 900px; border-radius: 15px; box-shadow: 0 15px 40px rgba(0,0,0,0.15); margin: 0 auto; display: block;">
+        </div>
+    </section>
+
+    <!-- Functional Diagram Section -->
+    <section class="container">
+        <h2>სისტემის ფუნქციური დიაგრამა</h2>
+        <div class="schema-container">
+            <img src="SISTEMIS DIAGRAMI.png" alt="სისტემის ფუნქციური დიაგრამა">
+            <p>სისტემის სრული ფუნქციური სქემა კომპონენტების ურთიერთკავშირით</p>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="container">
+        <h2>პროექტის განვითარების გზა</h2>
+        <div class="timeline-horizontal">
+            <div class="timeline-line"></div>
+            <div class="timeline-step">
+                <div class="timeline-dot">1</div>
+                <div class="timeline-month">მარტი</div>
+                <div class="timeline-content">MCU-ს დაპროგრამება & სენსორების (ToF & DHT22) ინტეგრაცია</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-dot">2</div>
+                <div class="timeline-month">აპრილი</div>
+                <div class="timeline-content">თავშესაფრის ფიზიკური კონსტრუქციის აწყობა. გათბობის მონტაჟი</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-dot">3</div>
+                <div class="timeline-month">მაისი</div>
+                <div class="timeline-content">Tapo კამერის კონფიგურაცია & Go სერვერის შექმნა</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-dot">4</div>
+                <div class="timeline-month">ივნისი</div>
+                <div class="timeline-content">ვებ-ინტერფეისის (Frontend) აწყობა და ვიზუალიზაცია</div>
+            </div>
+            <div class="timeline-step">
+                <div class="timeline-dot">🚀</div>
+                <div class="timeline-month">ივლისი</div>
+                <div class="timeline-content"><strong>სისტემის საბოლოო ტესტირება და დოკუმენტაციის მომზადება</strong></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget - UPDATED FROM SCREENSHOT -->
+    <section class="container" style="padding: 60px 50px;">
+        <h2>პროექტის ბიუჯეტი</h2>
+        <table class="budget-table">
+            <thead>
+                <tr>
+                    <th>მოწყობილობა</th>
+                    <th>რაოდ.</th>
+                    <th>ფასი</th>
+                    <th>ჯამი</th>
+                    <th>მაღაზია</th>
+                    <th>კომენტარი</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>მიკროკონტროლერი STM32L476RG</td>
+                    <td>1</td>
+                    <td>75.26 ლარი</td>
+                    <td>110.86 ლარი</td>
+                    <td><a href="https://www.amazon.com/STM32-Nucleo-64-Development-STM32L476RG-NUCLEO-L476RG/dp/B01IO3N646/ref=sr_1_1?crid=28H06IAFVKPX5&dib=eyJ2IjoiMSJ9.M_jbSSSMt6Np5qSsa5XIU2So3iQHqu63saynOuZ0t3LuEkYqBCPtYDOPGv60mQuzAWP-uAoEfdNrjJlaYY3mya_dXhAVTgfSMQuX7s6KihOeNRdjl2j99zOqXgMZQNCz7O6s0ZRKwxMh7ro4TO54xguzYqTZzL54xa7aozRGgSoHcQxBC-0DdCIN-N6skEj4k35uaBsw_AZMdar5NMWlAFgcLlpCw03aipNTZUV-igs.Y3owp4GGvK5u11eBTbJn1_9UO2fXQxs4zn190wKh0Ag&dib_tag=se&keywords=STM32L4&qid=1765115426&sprefix=stm32l4,aps,227&sr=8-1" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Amazon ↗</a></td>
+                    <td>ჯამურ ფასში შედის პროდუქტის ფასი + ტრანსპორტირება</td>
+                </tr>
+                <tr>
+                    <td>მანძილის სენსორი VL53L0X ToF</td>
+                    <td>1</td>
+                    <td>39 ლარი</td>
+                    <td>39 ლარი</td>
+                    <td><a href="https://www.ubuy.ge/ka/product/PYDLEMXR0-advanced-vl53l1x-ranging-flight-time-sensors-module-tof-distance-measurement-sensors-module-400cm-accuracy-for-engineers" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Ubuy↗</a></td>
+        
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>ტემპერატურის სენსორი DHT22</td>
+                    <td>1</td>
+                    <td>19.80 ლარი</td>
+                    <td>19.80 ლარი</td>
+                    <td><a href="https://edisonstore.ge/shop/modules-and-sensors/sensors/dht22/" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Edison Store ↗</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>კამერა TP-Link Tapo C310 Wi-Fi</td>
+                    <td>1</td>
+                    <td>95 ლარი</td>
+                    <td>95 ლარი</td>
+                    <td><a href="https://www.mymarket.ge/ka/pr/32376118/biznesi-da-danadgarebi/usafrTxoebis-sistemebi/video-meTvalyureobis-sistema/kamera-Tapo-C310-TP-Link-Security-Wi-Fi-Camera-2K/?OfferType=Basic&fbclid=IwY2xjawP8gE5leHRuA2FlbQIxMABicmlkETJZU1E0NjhKeVgzZllMVHAwc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHk4kczfsdWZ4NX1sK-cxfSX6cXyHU6sCqcaT2L2qYKc_hfbYj1pT8m3ePIgj_aem_-yUDITI4JGOJ4Zrq9VhfxA" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">MyMarket↗</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>SIM800C GSM</td>
+                    <td>1</td>
+                    <td>42.18 ლარი</td>
+                    <td>76.92 ლარი</td>
+                    <td><a href="https://www.amazon.com/EC-Buying-Quad-Band-Integrated-Transmission/dp/B0B64X81LD" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Amazon↗</a></td>
+                    <td>ჯამურ ფასში შედის პროდუქტის ფასი + ტრანსპორტირება</td>
+                </tr>
+                <tr>
+                    <td>ადაპტერი 12V 10A</td>
+                    <td>1</td>
+                    <td>55 ლარი</td>
+                    <td>55 ლარი</td>
+                    <td><a href="https://edisonstore.ge/shop/charger-and-psu/adapters/adapter-5v-24v/" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Edison Store ↗</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>სამონტაჟო ყუთი</td>
+                    <td>1</td>
+                    <td>16 ლარი</td>
+                    <td>16 ლარი</td>
+                    <td><a href="https://mihouse.ge/%E1%83%92%E1%83%90%E1%83%9B%E1%83%90%E1%83%9C%E1%83%90%E1%83%AC%E1%83%98%E1%83%9A%E1%83%94%E1%83%91%E1%83%94%E1%83%9A%E1%83%98_%E1%83%99%E1%83%9D%E1%83%9A%E1%83%9D%E1%83%A4%E1%83%98_190%D1%85140%D1%8570%E1%83%9B%E1%83%9BIP55SQ14011244TDM%E1%83%A1%E1%83%AE%E1%83%95%E1%83%90%E1%83%93%E1%83%90%E1%83%A1%E1%83%AE%E1%83%95%E1%83%90%20%E1%83%A1%E1%83%90%E1%83%9B%E1%83%9D%E1%83%9C%E1%83%A2%E1%83%90%E1%83%9F%E1%83%9D%20%E1%83%9B%E1%83%9D%E1%83%AC%E1%83%A7%E1%83%9D%E1%83%91%E1%83%98%E1%83%9A%E1%83%9D%E1%83%91%E1%83%94%E1%83%91%E1%83%98" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">mihouse ↗</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>გათბობის ფირი 12V</td>
+                    <td>2</td>
+                    <td>12.51 ლარი</td>
+                    <td>25.02 ლარი</td>
+                    <td><a href="https://www.alibaba.com/product-detail/12V-24V-110V-220V-Thermostat-Graphene_60783773014.html?spm=a2700.7724857.0.0.b3c610a4vioRM4" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Alibaba</a></td>
+                    <td>ჯამური ფასი არის ორი ფირისთვის (ჯამში ერთი მეტრი კვადრატული)</td>
+                </tr>
+                <tr>
+                    <td>Step-down კონვერტორი (ძაბვისთვის)</td>
+                    <td>2</td>
+                    <td>51 ლარი</td>
+                    <td>51 ლარი</td>
+                    <td><a href="https://www.ubuy.ge/ka/product/ZJNYJFK-12v-to-5v-volt-converter-drok-dc-voltage-regulator-board-power-supply-module-dc-6-3-22v-12-volt-to-5" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Ubuy</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>რელე DC DC SSR</td>
+                    <td>1</td>
+                    <td>15 ლარი</td>
+                    <td>15 ლარი</td>
+                    <td><a href="https://www.mymarket.ge/pr/35021279/mshenebloba-da-remonti/eleqtrooba/eleqtronika-da-komponentebi/pasiuri-komponentebi/releebi/myari-charTvis-rele-SSR-40-DA/?OfferType=Basic" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">MyMarket</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>FSF ფანერა (გარე) 2440×1220×12 მმ</td>
+                    <td>2</td>
+                    <td>65 ლარი</td>
+                    <td>65 ლარი</td>
+                    <td><a href="https://www.citadeli.com/ka/products/15-fanerebi-da-filebi/16-fanera-24401220-mm/34752-iiiii-244012209-mm-fanera-mokhetsili-chudovo" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">გიტაცელი</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>ექსტრუდირებული პოლისტიროლი XPS (შუა ფენა)</td>
+                    <td>1 შეკვრა</td>
+                    <td>59 ლარი</td>
+                    <td>59 ლარი</td>
+                    <td><a href="https://nova.ge/ka/xps/eqstrudirebuli-polistiroli-xps-5x60x120-sm-8-caliani-shekvra-tip1500-lurji-nova" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">ნოვა</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>FK ფანერა (შიდა)</td>
+                    <td>2</td>
+                    <td>42 ლარი</td>
+                    <td>42 ლარი</td>
+                    <td><a href="https://buildy.ge/sveza-fanera-sveza-iviv-12x1525x1525" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Buildy</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>სილიკონი ტემპერატურაგამძლე</td>
+                    <td>1</td>
+                    <td>18.85 ლარი</td>
+                    <td>18.85 ლარი</td>
+                    <td><a href="https://nova.ge/ka/silikonis-hermetiki/silikoni-temperaturagamdzle-sista-rtv-310ml" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">ნოვა</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>რეზისტორები (10K)</td>
+                    <td>5</td>
+                    <td>1 ლარი</td>
+                    <td>1 ლარი</td>
+                    <td><a href="https://dac.ge/ka/?product=1078&category=32&subcategory=141" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Dac.ge</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>რეზისტორები (4.7K)</td>
+                    <td>5</td>
+                    <td>1 ლარი</td>
+                    <td>1 ლარი</td>
+                    <td><a href="https://dac.ge/ka/?product=3796&category=32&subcategory=141" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Dac.ge</a></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>ტრანზისტორები</td>
+                    <td>3</td>
+                    <td>3.6 ლარი</td>
+                    <td>3.6 ლარი</td>
+                    <td><a href="https://edisonstore.ge/shop/transistors/%e1%83%a2%e1%83%a0%e1%83%90%e1%83%9c%e1%83%96%e1%83%98%e1%83%a1%e1%83%a2%e1%83%9d%e1%83%a0%e1%83%98-tip120/" target="_blank" style="color:#7c6fb7; text-decoration:none; font-weight:600;">Edison Store</a></td>
+                    <td>—</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3"><strong>ჯამი:</strong></td>
+                    <td colspan="3"><strong>694.05 ლარი</strong></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="budget-note">
+            <strong>შენიშვნა:</strong> ჩვენ ვიღებთ პასუხისმგებლობას განსაზღვრული ბიუჯეტის ლიმიტის გადაჭარბებული ნაწილის დაფარვაზე პირადი საშუალებებით, რათა უზრუნველვყოთ პროექტის სრული და ხარისხიანი განხორციელება.
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="container">
+        <h2>გუნდი</h2>
+        <div class="team">
+            <div class="team-member">
+                <div class="team-member-avatar">თ</div>
+                <h3>თამარ ჯაში</h3>
+                <p>📧 <a href="/cdn-cgi/l/email-protection#b3c7d2ded2c19dd9d2c0dbda9d82f3dadfdad2c6ddda9dd6d7c69dd4d6"><span class="__cf_email__" data-cfemail="a9ddc8c4c8db87c3c8dac1c08798e9c0c5c0c8dcc7c087cccddc87cecc">[email&#160;protected]</span></a></p>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">გ</div>
+                <h3>გრიშა ტონერიანი</h3>
+                <p>📧 <a href="/cdn-cgi/l/email-protection#d9beabb0aab1b8f7adb6b7bcaba0b8b7f7e899b0b5b0b8acb7b0f7bcbdacf7bebc"><span class="__cf_email__" data-cfemail="791e0b100a1118570d16171c0b001817574839101510180c1710571c1d0c571e1c">[email&#160;protected]</span></a></p>
+            </div>
+            <div class="team-member">
+                <div class="team-member-avatar">მ</div>
+                <h3>მარი დავლაძე</h3>
+                <p>📧 <a href="/cdn-cgi/l/email-protection#224f43504b0c4643544e434658470c13624b4e4b43574c4b0c4746570c4547"><span class="__cf_email__" data-cfemail="076a66756e296366716b66637d622936476e6b6e6672696e29626372296062">[email&#160;protected]</span
